@@ -3,13 +3,16 @@ import GroupCard from "../components/GroupCard";
 import { useSearchParams } from "react-router";
 import { useDiscoverGroup } from "../hooks/useDiscoverGroup";
 import SearchForm from "../components/SearchForm";
+import PeopleCard from "../components/PeopleCard";
+import { useDiscoverPeoples } from "../hooks/useDiscoverPeoples";
 
 export default function DiscoverPage() {
-    const [tab, setTab] = useState<"GROUP" | "PEOPLE">("GROUP");
+    const [tab, setTab] = useState<"GROUP" | "PEOPLE">("PEOPLE");
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q");
 
     const groups = useDiscoverGroup(tab === "GROUP", query ?? "");
+    const peoples = useDiscoverPeoples(tab === "PEOPLE", query ?? "")
     return (
         <main
             id="Main-Content-Container"
@@ -129,13 +132,15 @@ export default function DiscoverPage() {
                         >
                             <button
                                 type="button"
-                                className="px-[26.5px] py-[14px] rounded-xl bg-heyhao-blue font-medium hover:bg-heyhao-blue hover:text-white text-white leading-[20px] transition-all duration-300"
+                                onClick={() => setTab("GROUP")}
+                                className={`leading-[20px] transition-all duration-300 px-[26.5px] py-[14px] rounded-xl ${tab === "GROUP" ? "bg-heyhao-blue font-medium hover:bg-heyhao-blue hover:text-white text-white" : "hover:bg-heyhao-blue bg-white text-heyhao-secondary hover:text-white"}`}
                             >
                                 Groups
                             </button>
                             <button
                                 type="button"
-                                className="px-[26.5px] py-[14px] rounded-xl hover:bg-heyhao-blue bg-white font-medium hover:text-white text-heyhao-secondary leading-[20px] transition-all duration-300"
+                                onClick={() => setTab("PEOPLE")}
+                                className={`leading-[20px] transition-all duration-300 px-[26.5px] py-[14px] rounded-xl ${tab === "PEOPLE" ? "bg-heyhao-blue font-medium hover:bg-heyhao-blue hover:text-white text-white" : "hover:bg-heyhao-blue bg-white text-heyhao-secondary hover:text-white"}`}
                             >
                                 People
                             </button>
@@ -163,29 +168,50 @@ export default function DiscoverPage() {
                 )}
             </section>
             <div className="w-full flex flex-col gap-[30px] p-[30px]">
-                <section
-                    id="Featured-Groups"
-                    className="flex flex-col gap-[12px]"
-                >
-                    <h2 className="font-semibold text-xl leading-[25px]">
-                        Featured Groups
-                    </h2>
-                    <div id="Cards-Item" className="grid grid-cols-3 gap-4">
-                        {groups.data?.map((group) => (
-                            <GroupCard
-                                key={group.id}
-                                data={{
-                                    name: group.name,
-                                    about: group.about,
-                                    photo: group.photo_url,
-                                    id: group.id,
-                                    type: group.type,
-                                    totalMembers: group.room._count.members,
-                                }}
-                            />
-                        ))}
+                {tab === "GROUP" && (
+                    <section
+                        id="Featured-Groups"
+                        className="flex flex-col gap-[12px]"
+                    >
+                        <h2 className="font-semibold text-xl leading-[25px]">
+                            Featured Groups
+                        </h2>
+                        <div id="Cards-Item" className="grid grid-cols-3 gap-4">
+                            {groups.data?.map((group) => (
+                                <GroupCard
+                                    key={group.id}
+                                    data={{
+                                        name: group.name,
+                                        about: group.about,
+                                        photo: group.photo_url,
+                                        id: group.id,
+                                        type: group.type,
+                                        totalMembers: group.room._count.members,
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {tab === "PEOPLE" && (
+                    <div id="Result-People" className="flex flex-col gap-4">
+                        <h2 className="font-semibold text-xl leading-[25px]">
+                            Features Peoples
+                        </h2>
+                        <div id="People-Item" className="grid grid-cols-2 gap-4">
+                            {peoples.data?.map((item) => (
+                                <PeopleCard key={item.id} data={{
+                                    id: item.id,
+                                    created_at: item.created_at,
+                                    name: item.name,
+                                    photo: item.photo_url
+                                }} />
+                            ))}
+                        </div>
                     </div>
-                </section>
+
+                )}
                 <section id="Pagination" className="mx-auto">
                     <ul className="flex items-center gap-4">
                         <div
