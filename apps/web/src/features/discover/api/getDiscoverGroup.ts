@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { BaseResponse } from "../../../shared/types/response";
-import { instantApiToken } from "../../../shared/utils/axios";
+import { instanceApiToken } from "../../../shared/utils/axios";
 
 export const discoverGroupsSchema = z.array(
     z.object({
@@ -18,4 +18,4 @@ export type DiscoverGroupsValues = z.infer<typeof discoverGroupsSchema>;
 export const getDiscoverGroups = (
     query = "",
 ): Promise<BaseResponse<DiscoverGroupsValues>> =>
-    instantApiToken.get(`/groups?name=${query}`).then((res) => res.data);
+    instanceApiToken.get(`/groups?name=${query}`).then((res) => res.data);

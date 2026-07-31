@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { instantApiToken } from "../../../shared/utils/axios";
+import { instanceApiToken } from "../../../shared/utils/axios";
 import type { BaseResponse } from "../../../shared/types/response";
 
 export const discoverPeoplesSchema = z.array(
@@ -11,4 +11,4 @@ export type DiscoverPeoplesValues = z.infer<typeof discoverPeoplesSchema>;
 export const getDiscoverPeoples = (
 	query = ""
 ): Promise<BaseResponse<DiscoverPeoplesValues>> =>
-	instantApiToken.get(`/peoples?name=${query}`).then((res) => res.data);
+	instanceApiToken.get(`/peoples?name=${query}`).then((res) => res.data);

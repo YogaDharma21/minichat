@@ -7,12 +7,12 @@ const instanceApi = axios.create({
     timeout: 5000,
 });
 
-export const instantApiToken = axios.create({
+export const instanceApiToken = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
     timeout: 5000,
 });
 
-instantApiToken.interceptors.request.use(
+instanceApiToken.interceptors.request.use(
     (config) => {
         const data = getAuthCookie() as SignUpResponse;
         if (data) {
