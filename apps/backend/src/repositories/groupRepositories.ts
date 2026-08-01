@@ -173,9 +173,9 @@ export const findDetailGroup = async (id: string, userId?: string) => {
     return await prisma.group.findFirstOrThrow({
         where: {
             id: id,
-            room: {
-                created_by: userId,
-            },
+            // room: {
+            //     created_by: userId,
+            // },
         },
         select: {
             id: true,
@@ -207,6 +207,7 @@ export const findDetailGroup = async (id: string, userId?: string) => {
                                     photo_url: true,
                                 },
                             },
+                            joined_at: true,
                         },
                     },
                     _count: {

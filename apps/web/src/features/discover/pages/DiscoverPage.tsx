@@ -7,7 +7,7 @@ import PeopleCard from "../components/PeopleCard";
 import { useDiscoverPeoples } from "../hooks/useDiscoverPeoples";
 
 export default function DiscoverPage() {
-    const [tab, setTab] = useState<"GROUP" | "PEOPLE">("PEOPLE");
+    const [tab, setTab] = useState<"GROUP" | "PEOPLE">("GROUP");
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q");
 

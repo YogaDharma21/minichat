@@ -7,73 +7,78 @@ import UpdatePasswordPage from "./features/auth/pages/UpdatePasswordPage";
 import LayoutPage from "./shared/components/LayoutPage";
 import DiscoverPage from "./features/discover/pages/DiscoverPage";
 import { getAuthCookie } from "./features/auth/utils/cookie";
+import DetailGroupPage from "./features/discover/pages/DetailGroupPage";
 
 const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <LandingPage />,
-  },
-  {
-    path: "/sign-up",
-    loader: () => {
-      const auth = getAuthCookie();
-      if (auth) {
-        throw redirect("/home/discover");
-      }
-      return true;
+    {
+        path: "/",
+        element: <LandingPage />,
     },
-    element: <SignUpPage />,
-  },
-  {
-    path: "/sign-in",
-    loader: () => {
-      const auth = getAuthCookie();
-      if (auth) {
-        throw redirect("/home/discover");
-      }
-      return true;
+    {
+        path: "/sign-up",
+        loader: () => {
+            const auth = getAuthCookie();
+            if (auth) {
+                throw redirect("/home/discover");
+            }
+            return true;
+        },
+        element: <SignUpPage />,
     },
-    element: <SignInPage />,
-  },
-  {
-    path: "/forgot-password",
-    loader: () => {
-      const auth = getAuthCookie();
-      if (auth) {
-        throw redirect("/home/discover");
-      }
-      return true;
+    {
+        path: "/sign-in",
+        loader: () => {
+            const auth = getAuthCookie();
+            if (auth) {
+                throw redirect("/home/discover");
+            }
+            return true;
+        },
+        element: <SignInPage />,
     },
-    element: <ForgotPassword />,
-  },
-  {
-    path: "/reset-password/:token",
-    loader: () => {
-      const auth = getAuthCookie();
-      if (auth) {
-        throw redirect("/home/discover");
-      }
-      return true;
+    {
+        path: "/forgot-password",
+        loader: () => {
+            const auth = getAuthCookie();
+            if (auth) {
+                throw redirect("/home/discover");
+            }
+            return true;
+        },
+        element: <ForgotPassword />,
     },
-    element: <UpdatePasswordPage />,
-  },
-  {
-    path: "/home",
-    loader: () => {
-      const auth = getAuthCookie();
-      if (!auth) {
-        return "/sign-in";
-      }
-      return true;
+    {
+        path: "/reset-password/:token",
+        loader: () => {
+            const auth = getAuthCookie();
+            if (auth) {
+                throw redirect("/home/discover");
+            }
+            return true;
+        },
+        element: <UpdatePasswordPage />,
     },
-    element: <LayoutPage />,
-    children: [
-      {
-        path: "/home/discover",
-        element: <DiscoverPage />,
-      },
-    ],
-  },
+    {
+        path: "/home",
+        loader: () => {
+            const auth = getAuthCookie();
+            if (!auth) {
+                return "/sign-in";
+            }
+            return true;
+        },
+        element: <LayoutPage />,
+        children: [
+            {
+                path: "/home/discover",
+                element: <DiscoverPage />,
+            },
+            {
+                path: "/home/discover/group/:groupId",
+                element: <DetailGroupPage />,
+            }
+        ],
+    },
 ]);
 
 export default router;
