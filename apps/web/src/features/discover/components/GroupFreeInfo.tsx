@@ -1,12 +1,35 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import type { DetailGroupValues } from "../api/getDetailGroup";
+import { useJoinGroup } from "../hooks/useJoinGroup";
+import { AxiosError } from "axios";
 
 interface GroupFreeInfoProps {
     data: DetailGroupValues | undefined;
 }
 
 export default function GroupFreeInfo({ data }: GroupFreeInfoProps) {
+    const { mutateAsync, isPending } = useJoinGroup();
+    const navigate = useNavigate();
+    const onJoinGroup = async () => {
+        try {
+            if (!data) {
+                alert("Group Not Found");
+                return
+            }
+            await mutateAsync({ group_id: data?.id });
+            navigate("/home/chat");
+        } catch (error) {
+            if (error instanceof AxiosError) {
+                return alert(
+                    error?.response?.data?.message ?? "An error occured"
+                );
+            }
 
+            const err = error as Error;
+
+            alert(err?.message ?? "An error occured");
+        }
+    }
     return (
         <form>
             <div className="p-6 rounded-3xl bg-white flex flex-col gap-6">
@@ -72,9 +95,11 @@ export default function GroupFreeInfo({ data }: GroupFreeInfoProps) {
                 </section>
                 <button
                     type="button"
+                    disabled={isPending}
+                    onClick={onJoinGroup}
                     className="rounded-full bg-heyhao-blue py-4 text-white w-full font-bold leading-[20px] text-center"
                 >
-                    Join For Free
+                    {isPending ? "Loading..." : "Join For Free"}
                 </button>
                 <Link to="/home/chat">
                     <div className="rounded-full bg-heyhao-blue flex items-center justify-center gap-[10px] py-4 text-white w-full font-bold leading-[20px] text-center">

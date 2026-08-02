@@ -111,7 +111,7 @@ export default function DetailGroupPage() {
                                             />
                                             <div className="flex gap-1">
                                                 <p className="font-semibold text-sm leading-[17.5px] text-heyhao-green">
-                                                    22.259
+                                                    {data?.room?._count?.members}
                                                 </p>
                                                 <p className="font-semibold text-sm leading-[17.5px] text-heyhao-green">
                                                     Members
