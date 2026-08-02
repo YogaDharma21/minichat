@@ -3,6 +3,34 @@ import { Prisma, TransactionType } from "../generated/prisma/client";
 import prisma from "../utils/prisma";
 import { WithdrawValues } from "../utils/schema/transaction";
 
+export const findTransactionById = async (id: string) => {
+    return await prisma.transaction.findFirstOrThrow({
+        where: {
+            id,
+        },
+        select: {
+            created_at: true,
+            price: true,
+            type: true,
+            group: {
+                select: {
+                    photo_url: true,
+                    name: true,
+                    room: {
+                        select: {
+                            _count: {
+                                select: {
+                                    members: true,
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    });
+};
+
 export const createTransaction = async (
     data: Prisma.TransactionCreateInput,
 ) => {
