@@ -9,6 +9,7 @@ import DiscoverPage from "./features/discover/pages/DiscoverPage";
 import { getAuthCookie } from "./features/auth/utils/cookie";
 import DetailGroupPage from "./features/discover/pages/DetailGroupPage";
 import SuccessPaymentPage from "./features/transactions/pages/SuccessPaymentPage";
+import ChatPage from "./features/chat/pages/ChatPage";
 
 const router = createBrowserRouter([
     {
@@ -64,6 +65,17 @@ const router = createBrowserRouter([
         element: <SuccessPaymentPage />
     },
     {
+        path: "/home/chat",
+        loader: () => {
+            const auth = getAuthCookie();
+            if (!auth) {
+                return "/sign-in";
+            }
+            return true;
+        },
+        element: <ChatPage />,
+    },
+    {
         path: "/home",
         loader: () => {
             const auth = getAuthCookie();
@@ -81,7 +93,8 @@ const router = createBrowserRouter([
             {
                 path: "/home/discover/group/:groupId",
                 element: <DetailGroupPage />,
-            }
+            },
+
         ],
     },
 ]);
