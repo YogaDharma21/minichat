@@ -14,15 +14,16 @@ http:
     data:
       - name: message
         type: text
-        value: test
+        value: halo
       - name: room_id
         type: text
-        value: 730d7c5c-faeb-4bbc-8d48-1da685082de0
+        value: 6cc3a1ea-b46d-4acc-8018-d6a6e325289d
       - name: attach
         type: file
         value:
           - C:\Users\YogaDharma\Pictures\Screenshots\Screenshot 2026-07-18 093449.png
         contentType: image/png
+        disabled: true
   auth: inherit
 
 settings:

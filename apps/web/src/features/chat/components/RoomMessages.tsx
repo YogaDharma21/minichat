@@ -1,4 +1,10 @@
+import React, { useMemo } from "react";
 import { useGetRoom } from "../hooks/useGetRoom";
+import type { MessageValues } from "../api/getRoom";
+import dayjs from "dayjs";
+import { formatDate } from "../../../shared/utils/helper";
+import { getAuthCookie } from "../../auth/utils/cookie";
+import type { SignUpResponse } from "../../auth/api/SignUp";
 
 type Props = {
    roomId: string;
@@ -6,7 +12,24 @@ type Props = {
 
 export default function RoomMessages({ roomId }: Props) {
    const { room } = useGetRoom(roomId);
-   console.log("room", room);
+   const auth = getAuthCookie() as SignUpResponse;
+   const groupMessagesByDate = useMemo(() => {
+      return room?.messages.reduce<Record<string, MessageValues[]>>(
+         (acc, message) => {
+            const date = `${dayjs().isSame(message.created_at, "date") ? "Today, " : ""
+               }${formatDate(message.created_at, "DD MMM")}`;
+
+            if (!acc[date]) {
+               acc[date] = [];
+            }
+
+            acc[date].push(message);
+
+            return acc;
+         },
+         {} as Record<string, MessageValues[]>
+      );
+   }, [room?.messages]);
    return (
       <>
          <main id="Main-Content-Container" className="relative flex flex-1">
@@ -106,247 +129,179 @@ export default function RoomMessages({ roomId }: Props) {
                      />
                   </div>
                   <article className="relative flex-1 flex flex-col gap-5 p-[28px] pb-[130px] pl-5 overflow-y-scroll hide-scrollbar *z-20">
-                     <p className="date sticky w-[150px] text-center top-0 mt-[21px] mx-auto rounded-xl py-[10px] px-3 bg-white font-medium text-sm z-30">
-                        Yesterday, 18 Dec
-                     </p>
-                     <div className="chat-row">
-                        <div className="message-in group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
-                           {/* change message-(in/out) class to swicth the card position to left (in) or right (out) */}
-                           <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
-                              <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
-                                 <img
-                                    src="/assets/images/icons/Send.svg"
-                                    className="flex size-6 shrink-0 group-[&.message-in]:hidden"
-                                    alt="icon"
-                                 />
-                                 <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
-                                    <span>12:06 AM</span>
-                                    <span> • </span>
-                                    <span className="text-heyhao-black">Neb</span>
-                                 </p>
-                              </div>
-                              <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
-                                 <img
-                                    src="/assets/images/photos/photo-1.png"
-                                    className="w-full h-full object-cover"
-                                    alt="photo"
-                                 />
-                              </div>
-                           </div>
-                           <div className="message-card relative max-w-[584px]">
-                              <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-card-meesage group-[&.message-in]:bg-white leading-[28px]">
-                                 <p>
-                                    Halo, semuanya! buat baru join. Yuk, kenalan dulu biar
-                                    diskusinya nanti tambah seru dan santai!😎
-                                 </p>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div className="chat-row">
-                        <div className="message-out group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
-                           {/* change message-(in/out) class to swicth the card position to left (in) or right (out) */}
-                           <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
-                              <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
-                                 <img
-                                    src="/assets/images/icons/Send.svg"
-                                    className="flex size-6 shrink-0 group-[&.message-in]:hidden"
-                                    alt="icon"
-                                 />
-                                 <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
-                                    <span>12:06 AM</span>
-                                    <span> • </span>
-                                    <span className="text-heyhao-black">You</span>
-                                 </p>
-                              </div>
-                              <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
-                                 <img
-                                    src="/assets/images/photos/photo-1.png"
-                                    className="w-full h-full object-cover"
-                                    alt="photo"
-                                 />
-                              </div>
-                           </div>
-                           <div
-                              className="message-card preview-img relative max-w-[584px]"
-                              data-image-src="/assets/images/thumbnails/Content-modal.png"
-                           >
-                              <img
-                                 src="/assets/images/thumbnails/Content.png"
-                                 className="image max-w-[353px] max-h-[214] overflow-hidden group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none rounded-2xl object-contain"
-                                 alt="image"
-                              />
-                              <div className="absolute transform -translate-x-1/2 left-1/2 bottom-[10px] flex items-center gap-1  border border-[#D7D7D7]/10 rounded-xl py-2 px-3 overflow-hidden bg-[#34343c]">
-                                 <img
-                                    src="/assets/images/icons/maximize-3-white.svg"
-                                    className="flex shrink-0 size-4"
-                                    alt="icon"
-                                 />
-                                 <span className="font-medium text-sm text-white">Preview</span>
-                              </div>
-                           </div>
-                           <div className="message-card relative max-w-[584px]">
-                              <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-card-meesage group-[&.message-in]:bg-white leading-[28px]">
-                                 <p>
-                                    Saya sudah bikin fitur ini namun sepertinya masih ada
-                                    kesalahan dari segi perfomance boleh bantu periksa semuanya,
-                                    lorem ipsum
-                                 </p>
-                              </div>
-                           </div>
-                           <div className="message-card relative max-w-[584px]">
-                              <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-card-meesage group-[&.message-in]:bg-white leading-[28px]">
-                                 <p>Cek kelas diskon www.buildwithangga.com/sale</p>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <p className="date sticky w-[150px] text-center top-0 mt-[21px] mx-auto rounded-xl py-[10px] px-3 bg-white font-medium text-sm z-30">
-                        Today, 19 Dec
-                     </p>
-                     <div className="chat-row">
-                        <div className="message-in group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
-                           {/* change message-(in/out) class to swicth the card position to left (in) or right (out) */}
-                           <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
-                              <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
-                                 <img
-                                    src="/assets/images/icons/Send.svg"
-                                    className="flex size-6 shrink-0 group-[&.message-in]:hidden"
-                                    alt="icon"
-                                 />
-                                 <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
-                                    <span>12:06 AM</span>
-                                    <span> • </span>
-                                    <span className="text-heyhao-black">Neb</span>
-                                 </p>
-                              </div>
-                              <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
-                                 <img
-                                    src="/assets/images/photos/photo-1.png"
-                                    className="w-full h-full object-cover"
-                                    alt="photo"
-                                 />
-                              </div>
-                           </div>
-                           <div className="message-card relative max-w-[584px]">
-                              <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-card-meesage group-[&.message-in]:bg-white leading-[28px]">
-                                 <p>
-                                    Data divalidasi pake $request-&gt;validated() buat cek aturan
-                                    di StoreOrderRequest. Kalau lolos, lanjut proses order! 👍
-                                 </p>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div className="chat-row">
-                        <div className="message-in group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
-                           {/* change message-(in/out) class to swicth the card position to left (in) or right (out) */}
-                           <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
-                              <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
-                                 <img
-                                    src="/assets/images/icons/Send.svg"
-                                    className="flex size-6 shrink-0 group-[&.message-in]:hidden"
-                                    alt="icon"
-                                 />
-                                 <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
-                                    <span>12:06 AM</span>
-                                    <span> • </span>
-                                    <span className="text-heyhao-black">Neb</span>
-                                 </p>
-                              </div>
-                              <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
-                                 <img
-                                    src="/assets/images/photos/photo-1.png"
-                                    className="w-full h-full object-cover"
-                                    alt="photo"
-                                 />
-                              </div>
-                           </div>
-                           <div
-                              className="message-card preview-img relative max-w-[584px]"
-                              data-image-src="/assets/images/thumbnails/Content-modal-2.png"
-                           >
-                              <img
-                                 src="/assets/images/thumbnails/Content-modal-2.png"
-                                 className="image max-w-[353px] max-h-[214] overflow-hidden group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none rounded-2xl object-contain"
-                                 alt="image"
-                              />
-                              <button
-                                 type="button"
-                                 className="preview-img absolute transform -translate-x-1/2 left-1/2 bottom-[10px] flex items-center gap-1  border border-[#D7D7D7]/10 rounded-xl py-2 px-3 overflow-hidden bg-[#34343c]"
-                              >
-                                 <img
-                                    src="/assets/images/icons/maximize-3-white.svg"
-                                    className="flex shrink-0 size-4"
-                                    alt="icon"
-                                 />
-                                 <span className="font-medium text-sm text-white">Preview</span>
-                              </button>
-                           </div>
-                        </div>
-                     </div>
-                     <div className="chat-row">
-                        <div className="message-out group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
-                           {/* change message-(in/out) class to swicth the card position to left (in) or right (out) */}
-                           <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
-                              <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
-                                 <img
-                                    src="/assets/images/icons/Send.svg"
-                                    className="flex size-6 shrink-0 group-[&.message-in]:hidden"
-                                    alt="icon"
-                                 />
-                                 <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
-                                    <span>12:06 AM</span>
-                                    <span> • </span>
-                                    <span className="text-heyhao-black">You</span>
-                                 </p>
-                              </div>
-                              <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
-                                 <img
-                                    src="/assets/images/photos/photo-1.png"
-                                    className="w-full h-full object-cover"
-                                    alt="photo"
-                                 />
-                              </div>
-                           </div>
-                           <div className="message-card relative max-w-[584px]">
-                              <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-card-meesage group-[&.message-in]:bg-white leading-[28px]">
-                                 <p>Eh bro thanks ya udah bikin komunitas yang solid</p>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div className="chat-row">
-                        <div className="message-in group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
-                           {/* change message-(in/out) class to swicth the card position to left (in) or right (out) */}
-                           <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
-                              <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
-                                 <img
-                                    src="/assets/images/icons/Send.svg"
-                                    className="flex size-6 shrink-0 group-[&.message-in]:hidden"
-                                    alt="icon"
-                                 />
-                                 <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
-                                    <span>12:06 AM</span>
-                                    <span> • </span>
-                                    <span className="text-heyhao-black">Neb</span>
-                                 </p>
-                              </div>
-                              <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
-                                 <img
-                                    src="/assets/images/photos/photo-1.png"
-                                    className="w-full h-full object-cover"
-                                    alt="photo"
-                                 />
-                              </div>
-                           </div>
-                           <div className="message-card relative max-w-[584px]">
-                              <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-card-meesage group-[&.message-in]:bg-white leading-[28px]">
-                                 <p>Sama-sama bro, thanks juga udah join</p>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
+                     {Object.entries(groupMessagesByDate ?? {}).map(([date, message]) => (
+                        <React.Fragment key={date}>
+                           <p className="date sticky w-[150px] text-center top-0 mt-[21px] mx-auto rounded-xl py-[10px] px-3 bg-white font-medium text-sm z-30">
+                              {date}
+                           </p>
+                           {message.map((msg, i) => (
+                              <React.Fragment key={`message-${i + 1}`}>
+                                 {msg.user.id === auth.id ? (
+                                    <div className="chat-row">
+                                       <div className="message-out group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
+                                          <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
+                                             <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
+                                                <img
+                                                   src="/assets/images/icons/Send.svg"
+                                                   className="flex size-6 shrink-0 group-[&.message-in]:hidden"
+                                                   alt="icon"
+                                                />
+                                                <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
+                                                   <span>
+                                                      {formatDate(
+                                                         msg.created_at,
+                                                         "HH:mm A"
+                                                      )}
+                                                   </span>
+                                                   <span>
+                                                      {" "}
+                                                      •{" "}
+                                                   </span>
+                                                   <span className="text-heyhao-black">
+                                                      You
+                                                   </span>
+                                                </p>
+                                             </div>
+                                             <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
+                                                <img
+                                                   src={
+                                                      msg
+                                                         .user
+                                                         .photo_url
+                                                   }
+                                                   className="w-full h-full object-cover"
+                                                   alt="photo"
+                                                />
+                                             </div>
+                                          </div>
+
+                                          {msg.type ===
+                                             "TEXT" ? (
+                                             <div className="message-card relative max-w-[584px]">
+                                                <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-cardmeesage group-[&.message-in]:bg-white leading-[28px]">
+                                                   <p>
+                                                      {
+                                                         msg.content
+                                                      }
+                                                   </p>
+                                                </div>
+                                             </div>
+                                          ) : (
+                                             <div
+                                                className="message-card preview-img relative max-w-[584px]"
+                                                data-image-src="/assets/images/thumbnails/Content-modal.png"
+                                             >
+                                                <img
+                                                   src={
+                                                      msg.content_url
+                                                   }
+                                                   className="image max-w-[353px] max-h-[214] overflow-hidden group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none rounded-2xl object-contain"
+                                                   alt="image"
+                                                />
+                                                <button
+                                                   type="button"
+                                                   className="absolute transform -translate-x-1/2 left-1/2 bottom-[10px] flex items-center gap-1  border border-[#D7D7D7]/10 rounded-xl py-2 px-3 overflow-hidden bg-[#34343c]"
+                                                >
+                                                   <img
+                                                      src="/assets/images/icons/maximize-3-white.svg"
+                                                      className="flex shrink-0 size-4"
+                                                      alt="icon"
+                                                   />
+                                                   <span className="font-medium text-sm text-white">
+                                                      Preview
+                                                   </span>
+                                                </button>
+                                             </div>
+                                          )}
+                                       </div>
+                                    </div>
+                                 ) : (
+                                    <div className="chat-row">
+                                       <div className="message-in group flex flex-col gap-3 [&.message-out]:items-end [&.message-in]:items-start">
+                                          <div className="time sender flex items-center gap-3 group-[&.message-in]:flex-row-reverse">
+                                             <div className="flex items-center gap-[6px] group-[&.message-in]:flex-row-reverse">
+                                                <img
+                                                   src="/assets/images/icons/Send.svg"
+                                                   className="flex size-6 shrink-0 group-[&.message-in]:hidden"
+                                                   alt="icon"
+                                                />
+                                                <p className="flex gap-[6px] group-[&.message-in]:flex-row-reverse text-heyhao-secondary">
+                                                   <span>
+                                                      {formatDate(
+                                                         msg.created_at,
+                                                         "HH:mm A"
+                                                      )}
+                                                   </span>
+                                                   <span>
+                                                      {" "}
+                                                      •{" "}
+                                                   </span>
+                                                   <span className="text-heyhao-black">
+                                                      {
+                                                         msg
+                                                            .user
+                                                            .name
+                                                      }
+                                                   </span>
+                                                </p>
+                                             </div>
+                                             <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
+                                                <img
+                                                   src={
+                                                      msg
+                                                         .user
+                                                         .photo_url
+                                                   }
+                                                   className="w-full h-full object-cover"
+                                                   alt="photo"
+                                                />
+                                             </div>
+                                          </div>
+                                          {msg.type ===
+                                             "TEXT" ? (
+                                             <div className="message-card relative max-w-[584px]">
+                                                <div className="w-fit rounded-3xl group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none py-5 px-4 gap-2 bg-heyhao-cardmeesage group-[&.message-in]:bg-white leading-[28px]">
+                                                   <p>
+                                                      {
+                                                         msg.content
+                                                      }
+                                                   </p>
+                                                </div>
+                                             </div>
+                                          ) : (
+                                             <div
+                                                className="message-card preview-img relative max-w-[584px]"
+                                                data-image-src="/assets/images/thumbnails/Content-modal.png"
+                                             >
+                                                <img
+                                                   src={
+                                                      msg.content_url
+                                                   }
+                                                   className="image max-w-[353px] max-h-[214] overflow-hidden group-[&.message-out]:rounded-tr-none group-[&.message-in]:rounded-tl-none rounded-2xl object-contain"
+                                                   alt="image"
+                                                />
+                                                <button
+                                                   type="button"
+                                                   className="absolute transform -translate-x-1/2 left-1/2 bottom-[10px] flex items-center gap-1  border border-[#D7D7D7]/10 rounded-xl py-2 px-3 overflow-hidden bg-[#34343c]"
+                                                >
+                                                   <img
+                                                      src="/assets/images/icons/maximize-3-white.svg"
+                                                      className="flex shrink-0 size-4"
+                                                      alt="icon"
+                                                   />
+                                                   <span className="font-medium text-sm text-white">
+                                                      Preview
+                                                   </span>
+                                                </button>
+                                             </div>
+                                          )}
+                                       </div>
+                                    </div>
+                                 )}
+                              </React.Fragment>
+                           ))}
+                        </React.Fragment>
+                     ))}
                   </article>
                   <div className="relative flex w-full z-30">
                      <form className="fixed bottom-0 w-full max-w-[calc(100%-444px)] p-5 gap-[10px] z-20">
@@ -376,22 +331,6 @@ export default function RoomMessages({ roomId }: Props) {
                                     alt="icon"
                                  />
                               </button>
-                           </div>
-                        </div>
-                        <div
-                           id="Typing-Indicator-Container"
-                           className="flex h-[28px] shrink-0"
-                        >
-                           <div className="flex items-center gap-2 mt-[10px]">
-                              <img
-                                 src="/assets/images/icons/Texting-Animation.svg"
-                                 className="w-10"
-                                 alt="animation"
-                              />
-                              <p className="text-sm text-heyhao-blue">
-                                 <span className="font-semibold">Masayoshi </span>
-                                 is typing...
-                              </p>
                            </div>
                         </div>
                      </form>

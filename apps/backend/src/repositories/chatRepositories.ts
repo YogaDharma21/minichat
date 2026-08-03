@@ -117,6 +117,7 @@ export const getRoomMessages = async (roomId: string) => {
           content_url: true,
           user: {
             select: {
+              id: true,
               name: true,
               photo_url: true,
             },

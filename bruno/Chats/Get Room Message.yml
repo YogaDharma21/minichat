@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{BACKEND_URL}}/api/chat/rooms/730d7c5c-faeb-4bbc-8d48-1da685082de0"
+  url: "{{BACKEND_URL}}/api/chat/rooms/6cc3a1ea-b46d-4acc-8018-d6a6e325289d"
   headers:
     - name: Authorization
       value: JWT {{JWT_TOKEN}}
