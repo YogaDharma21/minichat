@@ -9,10 +9,8 @@ export default function LayoutPage() {
                 <aside className="flex h-screen w-fit">
                     <Sidebar />
                 </aside>
-
                 <Outlet />
             </div>
-
         </div>
     );
 }
