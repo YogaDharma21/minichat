@@ -9,6 +9,7 @@ import { useGetRooms } from "../hooks/useGetRooms";
 import type { RoomResponseValues } from "../api/getRooms";
 import dayjs from "dayjs";
 import { formatDate } from "../../../shared/utils/helper";
+import RoomMessages from "../components/RoomMessages";
 
 export default function ChatPage() {
    const auth = getAuthCookie() as SignUpResponse;
@@ -207,7 +208,11 @@ export default function ChatPage() {
                   </div>
                </div>
             </aside>
-            <EmptyActiveRoom />
+            {roomId === null ? (
+               <EmptyActiveRoom />
+            ) : (
+               <RoomMessages roomId={roomId} />
+            )}
          </div>
          <SearchModal />
       </>
