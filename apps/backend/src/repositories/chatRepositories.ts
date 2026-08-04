@@ -102,64 +102,71 @@ export const getRooms = async (userId: string) => {
 };
 
 export const getRoomMessages = async (roomId: string) => {
-   return await prisma.room.findFirst({
-      where: {
-         id: roomId,
-      },
-      select: {
-         id: true,
-         is_group: true,
-         messages: {
-            select: {
-               id: true,
-               content: true,
-               type: true,
-               content_url: true,
-               user: {
-                  select: {
-                     id: true,
-                     name: true,
-                     photo_url: true,
-                  },
-               },
-               created_at: true,
-            },
-            orderBy: {
-               created_at: "asc",
-            },
-         },
-         group: {
-            select: {
-               name: true,
-               photo_url: true,
-               type: true,
-               assets: true,
-               benefit: true,
-               room: {
-                  select: {
-                     _count: {
+    return await prisma.room.findFirst({
+        where: {
+            id: roomId
+        },
+        select: {
+            id: true,
+            is_group: true,
+            messages: {
+                select: {
+                    content: true,
+                    type: true,
+                    content_url: true,
+                    user: {
                         select: {
-                           members: true,
-                        },
-                     },
-                  },
-               },
+                            id: true,
+                            name: true,
+                            photo_url: true
+                        }
+                    },
+                    created_at: true
+                },
+                orderBy: {
+                    created_at: "asc"
+                }
             },
-         },
-         members: {
-            select: {
-               user: {
-                  select: {
-                     id: true,
-                     name: true,
-                     photo_url: true,
-                  },
-               },
+            group: {
+                select: {
+                    name: true,
+                    about: true,
+                    photo_url: true,
+                    type: true,
+                    assets: true,
+                    benefit: true,
+                    room: {
+                        select: {
+                            _count: {
+                                select: {
+                                    members: true
+                                }
+                            }
+                        }
+                    }
+                }
             },
-         },
-      },
-   });
-};
+            members: {
+                select: {
+                    user: {
+                        select: {
+                            id: true,
+                            name: true,
+                            photo_url: true,
+                            created_at: true
+                        }
+                    },
+                    role: {
+                        select: {
+                            role: true
+                        }
+                    },
+                    joined_at: true
+                }
+            }
+        }
+    })
+}
 
 export const findRoomById = async (room_id: string) => {
    return await prisma.room.findFirstOrThrow({

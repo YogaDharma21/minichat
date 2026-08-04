@@ -7,6 +7,7 @@ import { getAuthCookie } from "../../auth/utils/cookie";
 import type { SignUpResponse } from "../../auth/api/SignUp";
 import RoomMessagesForm from "./RoomMessagesForm";
 import { pusher } from "../utils/pusher";
+import GroupInfoModal from "./GroupInfoModal";
 
 type Props = {
    roomId: string;
@@ -18,6 +19,8 @@ export default function RoomMessages({ roomId }: Props) {
    const [messages, setMessages] = useState<MessageValues[]>(
       room?.messages ?? []
    );
+
+   const [infoGroupModal, setInfoGroupModal] = useState<boolean>(false);
 
    const auth = getAuthCookie() as SignUpResponse;
 
@@ -39,30 +42,30 @@ export default function RoomMessages({ roomId }: Props) {
       );
    }, [messages]);
 
-  useEffect(() => {
-		if (room?.messages) {
-			setMessages(room.messages);
-		}
-	}, [room?.messages]);
+   useEffect(() => {
+      if (room?.messages) {
+         setMessages(room.messages);
+      }
+   }, [room?.messages]);
 
    useEffect(() => {
-		if (!room) {
-			return;
-		}
+      if (!room) {
+         return;
+      }
 
-		const channelName = `chat-room-${room.id}`;
-		const eventName = `chat-room-${room.id}-event`;
+      const channelName = `chat-room-${room.id}`;
+      const eventName = `chat-room-${room.id}-event`;
 
-		const channel = pusher.subscribe(channelName);
+      const channel = pusher.subscribe(channelName);
 
-		channel.bind(eventName, (msg: any) => {
-			setMessages((prev) => [...prev, msg]);
-		});
+      channel.bind(eventName, (msg: any) => {
+         setMessages((prev) => [...prev, msg]);
+      });
 
-		return () => {
-			pusher.unsubscribe(channelName);
-		};
-	}, [room?.id]);
+      return () => {
+         pusher.unsubscribe(channelName);
+      };
+   }, [room?.id]);
 
    return (
       <>
@@ -135,8 +138,13 @@ export default function RoomMessages({ roomId }: Props) {
                         </a>
                      </li>
                      <li className="group">
-                        <a
-                           href="#"
+                        <button
+                           type="button"
+                           onClick={() => {
+                              if (room?.is_group) {
+                                 setInfoGroupModal(true)
+                              }
+                           }}
                            id="Info"
                            className="size-11 flex shrink-0 bg-white rounded-xl p-[10px] items-center justify-center ring-1 ring-heyhao-border hover:ring-1 hover:ring-heyhao-blue transition-all duration-300"
                         >
@@ -145,7 +153,7 @@ export default function RoomMessages({ roomId }: Props) {
                               className="size-6"
                               alt="icon"
                            />
-                        </a>
+                        </button>
                      </li>
                   </ul>
                </div>
@@ -341,6 +349,13 @@ export default function RoomMessages({ roomId }: Props) {
                </div>
             </div>
          </main>
+         {infoGroupModal && room?.group && (
+            <GroupInfoModal
+               onClose={() => setInfoGroupModal(false)}
+               group={room?.group}
+               members={room?.members}
+            />
+         )}
       </>
    );
 }
