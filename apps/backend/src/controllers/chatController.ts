@@ -98,7 +98,7 @@ export const createMessage = async (
             });
         }
 
-        const data = await chatService.createMessaage(
+        const data = await chatService.createMessage(
             parse.data,
             req?.user?.id ?? "",
             req?.file,
