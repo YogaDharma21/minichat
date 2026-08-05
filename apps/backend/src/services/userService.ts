@@ -84,3 +84,7 @@ export const updatePassword = async (
     );
     await userRepositories.deleteTokenResetById(tokenData.id);
 };
+
+export const getPersonalProfile = async (id: string) => {
+    return await userRepositories.getPersonalProfile(id)
+}

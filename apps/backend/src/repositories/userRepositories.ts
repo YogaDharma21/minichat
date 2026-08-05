@@ -96,3 +96,52 @@ export const deleteTokenResetById = async (id: string) => {
         },
     });
 };
+
+export const getPersonalProfile = async (id: string) => {
+    const user = await prisma.user.findFirstOrThrow({
+        where: {
+            id
+        },
+        select: {
+            id: true,
+            name: true,
+            photo_url: true,
+            created_at: true
+        }
+    })
+
+    const groups = await prisma.group.findMany({
+        where: {
+            room: {
+                is_group: true,
+                members: {
+                    some: {
+                        user_id: id
+                    }
+                }
+            }
+        },
+        select: {
+            name: true,
+            photo_url: true,
+            type: true,
+            room: {
+                select: {
+                    members: {
+                        where: {
+                            user_id: id
+                        },
+                        select: {
+                            joined_at: true
+                        }
+                    }
+                }
+            }
+        }
+    })
+
+    return {
+        ...user,
+        groups
+    }
+}

@@ -9,6 +9,7 @@ import RoomMessagesForm from "./RoomMessagesForm";
 import { pusher } from "../utils/pusher";
 import GroupInfoModal from "./GroupInfoModal";
 import GalleryModal from "./GalleryModal";
+import PersonalInfoModal from "./PersonalInfoModal";
 
 type Props = {
    roomId: string;
@@ -23,6 +24,7 @@ export default function RoomMessages({ roomId }: Props) {
 
    const [infoGroupModal, setInfoGroupModal] = useState<boolean>(false);
    const [viewImage, setViewImage] = useState<string | null>(null);
+   const [infoPersonalModal, setInfoPersonalModal] = useState<boolean>(false)
 
    const auth = getAuthCookie() as SignUpResponse;
 
@@ -188,6 +190,8 @@ export default function RoomMessages({ roomId }: Props) {
                            onClick={() => {
                               if (room?.is_group) {
                                  setInfoGroupModal(true)
+                              } else {
+                                 setInfoPersonalModal(true)
                               }
                            }}
                            id="Info"
@@ -411,6 +415,9 @@ export default function RoomMessages({ roomId }: Props) {
                onClose={() => setViewImage(null)}
                image={viewImage}
             />
+         )}
+         {infoPersonalModal && (
+            <PersonalInfoModal onClose={() => setInfoPersonalModal(false)} userId={profileUser?.user.id ?? ""} />
          )}
       </>
    );
