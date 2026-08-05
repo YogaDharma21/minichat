@@ -44,6 +44,10 @@ export default function RoomMessages({ roomId }: Props) {
       );
    }, [messages]);
 
+   const profileUser = useMemo(() => {
+      return room?.members.find((member) => member.user.id !== auth.id)
+   }, [room?.members])
+
    useEffect(() => {
       if (room?.messages) {
          setMessages(room.messages);
@@ -77,43 +81,82 @@ export default function RoomMessages({ roomId }: Props) {
                   id="Chat-Navigation"
                   className="flex items-center justify-between w-full border-b border-heyhao-border p-5 gap-3 bg-white"
                >
-                  <div id="Group-Title" className="flex items-center flex-1 gap-3">
-                     <div className="flex size-[50px] shrink-0 rounded-full overflow-hidden">
-                        <img
-                           src={room?.group.photo_url}
-                           className="w-full h-full object-cover"
-                           alt="photo"
-                        />
-                     </div>
-                     <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-[6px]">
-                           <h1 className="font-semibold text-lg leading-[23px]">
-                              {room?.group.name}
-                           </h1>
-                           {room?.group.type === "PAID" && (
-                              <p className="badge rounded-full w-fit py-0.5 px-2 bg-heyhao-blue/10 font-bold text-sm leading-[17.5px] text-heyhao-blue">
-                                 VIP
-                              </p>
-                           )}
+                  {room?.is_group ? (
+                     <div
+                        id="Group-Title"
+                        className="flex items-center flex-1 gap-3"
+                     >
+                        <div className="flex size-[50px] shrink-0 rounded-full overflow-hidden">
+                           <img
+                              src={room?.group.photo_url}
+                              className="w-full h-full object-cover"
+                              alt="photo"
+                           />
                         </div>
-                        <div className="flex items-center gap-[6px]">
-                           <div className="group-member-photos flex items-center w-fit">
-                              {room?.members.slice(0, 3).map((item, i) => (
-                                 <div key={`member-${i + 1}`} className="relative flex size-6 shrink-0 rounded-full overflow-hidden -ml-[10px] first:ml-0 z-20">
-                                    <img
-                                       src={item.user.photo_url || "/assets/images/photos/photo-1.png"}
-                                       className="w-full h-full object-cover"
-                                       alt="photo"
-                                    />
-                                 </div>
-                              ))}
+                        <div className="flex flex-col gap-1">
+                           <div className="flex items-center gap-[6px]">
+                              <h1 className="font-semibold text-lg leading-[23px]">
+                                 {room?.group.name}
+                              </h1>
+                              {room?.group.type === "PAID" && (
+                                 <p className="badge rounded-full w-fit py-0.5 px-2 bg-heyhao-blue/10 font-bold text-sm leading-[17.5px] text-heyhao-blue">
+                                    VIP
+                                 </p>
+                              )}
                            </div>
-                           <span className="font-semibold text-sm text-heyhao-secondary">
-                              {room?.members.length}
-                           </span>
+                           <div className="flex items-center gap-[6px]">
+                              <div className="group-member-photos flex items-center w-fit">
+                                 {room?.members
+                                    .slice(0, 3)
+                                    .map((item, i) => (
+                                       <div
+                                          key={`member-${i + 1}`}
+                                          className="relative flex size-6 shrink-0 rounded-full overflow-hidden -ml-[10px] first:ml-0 z-20"
+                                       >
+                                          <img
+                                             src={
+                                                item.user
+                                                   .photo_url
+                                             }
+                                             className="w-full h-full object-cover"
+                                             alt="photo"
+                                          />
+                                       </div>
+                                    ))}
+                              </div>
+                              <span className="font-semibold text-sm text-heyhao-secondary">
+                                 {room?.members.length} Members
+                              </span>
+                           </div>
                         </div>
                      </div>
-                  </div>
+                  ) : (
+                     <div
+                        id="Group-Title"
+                        className="flex items-center flex-1 gap-3"
+                     >
+                        <div className="flex size-[50px] shrink-0 rounded-full overflow-hidden">
+                           <img
+                              src={profileUser?.user.photo_url}
+                              className="w-full h-full object-cover"
+                              alt="photo"
+                           />
+                        </div>
+                        <div className="flex flex-col gap-1">
+                           <div className="flex items-center gap-[6px]">
+                              <h1 className="font-semibold text-lg leading-[23px]">
+                                 {profileUser?.user.name}
+                              </h1>
+                           </div>
+                           <div className="flex items-center gap-0.5">
+                              <span className="flex size-2 shrink-0 rounded-full bg-heyhao-green"></span>
+                              <p className="font-semibold text-sm text-heyhao-green">
+                                 Online
+                              </p>
+                           </div>
+                        </div>
+                     </div>
+                  )}
                   <ul className="flex gap-3">
                      <li className="group">
                         <a
