@@ -8,6 +8,7 @@ import type { SignUpResponse } from "../../auth/api/SignUp";
 import RoomMessagesForm from "./RoomMessagesForm";
 import { pusher } from "../utils/pusher";
 import GroupInfoModal from "./GroupInfoModal";
+import GalleryModal from "./GalleryModal";
 
 type Props = {
    roomId: string;
@@ -21,6 +22,7 @@ export default function RoomMessages({ roomId }: Props) {
    );
 
    const [infoGroupModal, setInfoGroupModal] = useState<boolean>(false);
+   const [viewImage, setViewImage] = useState<string | null>(null);
 
    const auth = getAuthCookie() as SignUpResponse;
 
@@ -242,6 +244,11 @@ export default function RoomMessages({ roomId }: Props) {
                                                 />
                                                 <button
                                                    type="button"
+                                                   onClick={() =>
+                                                      setViewImage(
+                                                         msg.content_url
+                                                      )
+                                                   }
                                                    className="absolute transform -translate-x-1/2 left-1/2 bottom-[10px] flex items-center gap-1  border border-[#D7D7D7]/10 rounded-xl py-2 px-3 overflow-hidden bg-[#34343c]"
                                                 >
                                                    <img
@@ -354,6 +361,12 @@ export default function RoomMessages({ roomId }: Props) {
                onClose={() => setInfoGroupModal(false)}
                group={room?.group}
                members={room?.members}
+            />
+         )}
+         {viewImage !== null && (
+            <GalleryModal
+               onClose={() => setViewImage(null)}
+               image={viewImage}
             />
          )}
       </>
