@@ -69,7 +69,7 @@ const router = createBrowserRouter([
         loader: () => {
             const auth = getAuthCookie();
             if (!auth) {
-                return "/sign-in";
+                throw redirect("/sign-in");
             }
             return true;
         },
@@ -80,7 +80,7 @@ const router = createBrowserRouter([
         loader: () => {
             const auth = getAuthCookie();
             if (!auth) {
-                return "/sign-in";
+                throw redirect("/sign-in");
             }
             return true;
         },
