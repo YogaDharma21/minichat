@@ -149,32 +149,32 @@ const router = createBrowserRouter([
          }
       ]
    },
-    {
-        path: "/home/revenue",
-        loader: () => {
-            const auth = getAuthCookie();
+   {
+      path: "/home/revenue",
+      loader: () => {
+         const auth = getAuthCookie();
+         console.log("auth", auth)
+         if (!auth) {
+            throw redirect("/sign-in")
+         }
 
-            if (!auth) {
-                throw redirect("/sign-in")
-            }
-
-            return auth
-        },
-        children: [
-            {
-                index: true,
-                element: <RevenuePage />
-            },
-            {
-                path: "/home/revenue/withdraw",
-                element: <WithdrawPage />
-            },
-            {
-                path: "/home/revenue/payout",
-                element: <HistoryWithdrawPage />
-            }
-        ]
-    },
+         return auth
+      },
+      children: [
+         {
+            index: true,
+            element: <RevenuePage />
+         },
+         {
+            path: "/home/revenue/withdraw",
+            element: <WithdrawPage />
+         },
+         {
+            path: "/home/revenue/payout",
+            element: <HistoryWithdrawPage />
+         }
+      ]
+   },
 ]);
 
 export default router;

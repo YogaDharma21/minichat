@@ -40,6 +40,9 @@ export const createUser = async (data: SignUpValues, photo: string) => {
             role_id: role.id,
             photo,
         },
+        include: {
+            role: true,
+        },
     });
 };
 
@@ -47,6 +50,9 @@ export const findUserByEmail = async (email: string) => {
     return await prisma.user.findFirstOrThrow({
         where: {
             email: email,
+        },
+        include: {
+            role: true,
         },
     });
 };

@@ -7,6 +7,7 @@ export const signUpResponseSchema = z.object({
     name: z.string(),
     email: z.string(),
     photo: z.string(),
+    role: z.string().optional(),
     token: z.string(),
 });
 

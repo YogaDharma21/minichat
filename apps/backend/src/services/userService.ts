@@ -12,7 +12,7 @@ import { error } from "node:console";
 
 export const signUp = async (data: SignUpValues, file: Express.Multer.File) => {
     const isEmailExist = await userRepositories.isEmailExist(data.email);
-    if (isEmailExist > 1) {
+    if (isEmailExist > 0) {
         throw new Error("Email already taken");
     }
     const user = await userRepositories.createUser(
@@ -31,6 +31,7 @@ export const signUp = async (data: SignUpValues, file: Express.Multer.File) => {
         name: user.name,
         email: user.email,
         photo: user.photo_url,
+        role: user.role.role,
         token,
     };
 };
@@ -53,6 +54,7 @@ export const signIn = async (data: SignInValues) => {
         name: user.name,
         email: user.email,
         photo: user.photo_url,
+        role: user.role.role,
         token,
     };
 };
