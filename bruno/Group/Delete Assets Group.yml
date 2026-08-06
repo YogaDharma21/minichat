@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{BACKEND_URL}}/api/groups/assets/1cd395e1-bc55-4095-b84f-ca17262df4d3"
+  url: "{{BACKEND_URL}}/api/groups/asset/1cd395e1-bc55-4095-b84f-ca17262df4d3"
   auth: inherit
 
 settings:

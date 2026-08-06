@@ -16,6 +16,9 @@ import GroupsPage from "./features/setting/pages/GroupsPage";
 import GroupDetailPage from "./features/setting/pages/GroupDetailPage";
 import CreateGroupPage from "./features/setting/pages/CreateGroupPage";
 import { getGroup } from "./features/setting/api/getGroup";
+import RevenuePage from "./features/revenue/pages/RevenuePage";
+import WithdrawPage from "./features/revenue/pages/WithdrawPage";
+import HistoryWithdrawPage from "./features/revenue/pages/HistoryWithdrawPage";
 
 const router = createBrowserRouter([
    {
@@ -146,6 +149,32 @@ const router = createBrowserRouter([
          }
       ]
    },
+    {
+        path: "/home/revenue",
+        loader: () => {
+            const auth = getAuthCookie();
+
+            if (!auth) {
+                throw redirect("/sign-in")
+            }
+
+            return auth
+        },
+        children: [
+            {
+                index: true,
+                element: <RevenuePage />
+            },
+            {
+                path: "/home/revenue/withdraw",
+                element: <WithdrawPage />
+            },
+            {
+                path: "/home/revenue/payout",
+                element: <HistoryWithdrawPage />
+            }
+        ]
+    },
 ]);
 
 export default router;

@@ -80,7 +80,7 @@ groupRoutes.post(
 );
 
 groupRoutes.delete(
-    "/groups/assets/:id",
+    "/groups/asset/:id",
     verifyToken,
     groupController.deleteAssetGroup,
 );
