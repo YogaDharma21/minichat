@@ -1,8 +1,17 @@
-import React from "react";
 import Sidebar from "../../../shared/components/Sidebar";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 export default function SidebarMenu() {
+	const location = useLocation();
+	const pathname = location.pathname;
+
+	const isGeneralActive = pathname === "/home/setting";
+	const isAccountActive = pathname === "/home/setting/account";
+	const isGroupsActive =
+		pathname === "/home/setting/groups" ||
+		pathname === "/home/setting/create-group" ||
+		pathname.startsWith("/home/setting/groups/");
+
 	return (
 		<aside className="flex h-screen w-fit">
 			<Sidebar />
@@ -41,7 +50,7 @@ export default function SidebarMenu() {
 						<div className="flex flex-col gap-1">
 							<Link
 								to="/home/setting"
-								className="group active"
+								className={`group ${isGeneralActive ? "active" : ""}`}
 							>
 								<div className="flex items-center rounded-xl p-4 gap-2 bg-white group-[.active]:bg-heyhao-grey group-hover:bg-heyhao-grey transition-all duration-300">
 									<img
@@ -61,7 +70,7 @@ export default function SidebarMenu() {
 							</Link>
 							<Link
 								to="/home/setting/account"
-								className="group"
+								className={`group ${isAccountActive ? "active" : ""}`}
 							>
 								<div className="flex items-center rounded-xl p-4 gap-2 bg-white group-[.active]:bg-heyhao-grey group-hover:bg-heyhao-grey transition-all duration-300">
 									<img
@@ -81,7 +90,7 @@ export default function SidebarMenu() {
 							</Link>
 							<Link
 								to="/home/setting/groups"
-								className="group"
+								className={`group ${isGroupsActive ? "active" : ""}`}
 							>
 								<div className="flex items-center rounded-xl p-4 gap-2 bg-white group-[.active]:bg-heyhao-grey group-hover:bg-heyhao-grey transition-all duration-300">
 									<img
