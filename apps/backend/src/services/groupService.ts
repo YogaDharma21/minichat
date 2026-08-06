@@ -145,3 +145,7 @@ export const deleteGroupAsset = async (assetId: string) => {
 
 	return await groupRepositories.deleteAssetGroup(assetId);
 };
+
+export const findDetailMyGroup = async (id: string, userId: string) => {
+	return await groupRepositories.findDetailGroup(id, userId)
+}

@@ -85,4 +85,10 @@ groupRoutes.delete(
     groupController.deleteAssetGroup,
 );
 
+groupRoutes.get(
+    "/my-groups/:id",
+    verifyToken,
+    groupController.findDetailMyGroup
+)
+
 export default groupRoutes;

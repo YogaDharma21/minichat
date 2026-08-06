@@ -209,8 +209,8 @@ export const createPaidGroup = async (
 
         const group = await groupService.upsertPaidGroup(
             parse.data,
-            file.photo[0].filename,
             req?.user?.id ?? "",
+            file.photo[0].filename,
             assets,
         );
 
@@ -321,3 +321,23 @@ export const deleteAssetGroup = async (
         next(error);
     }
 };
+
+export const findDetailMyGroup = async (
+    req: CustomRequest,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const {id} = req.params
+
+        const data = await groupService.findDetailMyGroup(id, req?.user?.id ?? "")
+
+        return res.json({
+            success: true,
+            message: "Get detail group success",
+            data
+        })
+    } catch (error) {
+        next(error)
+    }
+}

@@ -80,11 +80,21 @@ export const upsertFreeGroup = async (
     groupId?: string,
 ) => {
     const owner = await userRepositories.findRole("OWNER");
-    return await prisma.group.upsert({
-        where: {
-            id: groupId,
-        },
-        create: {
+    if (groupId) {
+        return await prisma.group.update({
+            where: {
+                id: groupId,
+            },
+            data: {
+                photo: photo ?? undefined,
+                name: data.name,
+                about: data.about,
+            },
+        });
+    }
+
+    return await prisma.group.create({
+        data: {
             photo: photo ?? "",
             name: data.name,
             about: data.about,
@@ -104,11 +114,6 @@ export const upsertFreeGroup = async (
                 },
             },
         },
-        update: {
-            photo,
-            name: data.name,
-            about: data.about,
-        },
     });
 };
 
@@ -120,40 +125,46 @@ export const upsertPaidGroup = async (
     groupId?: string,
 ) => {
     const owner = await userRepositories.findRole("OWNER");
-    const group = await prisma.group.upsert({
-        where: {
-            id: groupId,
-        },
-        create: {
-            photo: photo ?? "",
-            name: data.name,
-            about: data.about,
-            price: Number.parseInt(data.price),
-            type: "PAID",
-            benefit: data.benefit,
-            room: {
-                create: {
-                    created_by: userId,
-                    name: data.name,
-                    members: {
-                        create: {
-                            user_id: userId,
-                            role_id: owner.id,
+    let group;
+    if (groupId) {
+        group = await prisma.group.update({
+            where: {
+                id: groupId,
+            },
+            data: {
+                photo: photo ?? undefined,
+                name: data.name,
+                about: data.about,
+                price: Number.parseInt(data.price),
+                type: "PAID",
+                benefit: data.benefit,
+            },
+        });
+    } else {
+        group = await prisma.group.create({
+            data: {
+                photo: photo ?? "",
+                name: data.name,
+                about: data.about,
+                price: Number.parseInt(data.price),
+                type: "PAID",
+                benefit: data.benefit,
+                room: {
+                    create: {
+                        created_by: userId,
+                        name: data.name,
+                        members: {
+                            create: {
+                                user_id: userId,
+                                role_id: owner.id,
+                            },
                         },
+                        is_group: true,
                     },
-                    is_group: true,
                 },
             },
-        },
-        update: {
-            photo: photo,
-            name: data.name,
-            about: data.about,
-            price: Number.parseInt(data.price),
-            type: "PAID",
-            benefit: data.benefit,
-        },
-    });
+        });
+    }
 
     if (assets) {
         for (const asset of assets) {
@@ -169,57 +180,73 @@ export const upsertPaidGroup = async (
     return group;
 };
 
+
 export const findDetailGroup = async (id: string, userId?: string) => {
-    return await prisma.group.findFirstOrThrow({
-        where: {
-            id: id,
-            // room: {
-            //     created_by: userId,
-            // },
-        },
-        select: {
-            id: true,
-            name: true,
-            photo_url: true,
-            about: true,
-            type: true,
-            price: true,
-            assets: {
-                select: {
-                    id: true,
-                    filename: true,
-                },
-            },
-            benefit: true,
-            room: {
-                select: {
-                    members: {
-                        take: 1,
-                        where: {
-                            role: {
-                                role: "OWNER",
-                            },
-                        },
-                        select: {
-                            user: {
-                                select: {
-                                    name: true,
-                                    photo_url: true,
-                                },
-                            },
-                            joined_at: true,
-                        },
-                    },
-                    _count: {
-                        select: {
-                            members: true,
-                        },
-                    },
-                },
-            },
-        },
-    });
+	return await prisma.group.findFirstOrThrow({
+		where: {
+			id: id,
+			...(userId !== undefined
+				? {
+						room: {
+							created_by: userId,
+						},
+				  }
+				: {}),
+		},
+		select: {
+			id: true,
+			name: true,
+			photo_url: true,
+			about: true,
+			type: true,
+			price: true,
+			assets: {
+				select: {
+					id: true,
+					filename: true,
+					...(userId !== undefined ? { file_url: true } : {}),
+				},
+			},
+			benefit: true,
+			room: {
+				select: {
+					members: {
+						...(userId === undefined
+							? {
+									take: 1,
+									where: {
+										role: {
+											role: "OWNER",
+										},
+									},
+							  }
+							: {}),
+						select: {
+							user: {
+								select: {
+									name: true,
+									photo_url: true,
+								},
+							},
+							joined_at: true,
+							role: {
+								select: {
+									role: true
+								}
+							}
+						},
+					},
+					_count: {
+						select: {
+							members: true,
+						},
+					},
+				},
+			},
+		},
+	});
 };
+
 
 export const getMyOwnGroup = async (userId: string) => {
     return await prisma.group.findMany({

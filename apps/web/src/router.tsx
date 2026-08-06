@@ -10,93 +10,142 @@ import { getAuthCookie } from "./features/auth/utils/cookie";
 import DetailGroupPage from "./features/discover/pages/DetailGroupPage";
 import SuccessPaymentPage from "./features/transactions/pages/SuccessPaymentPage";
 import ChatPage from "./features/chat/pages/ChatPage";
+import SettingPage from "./features/setting/pages/SettingPage";
+import AccountPage from "./features/setting/pages/AccountPage";
+import GroupsPage from "./features/setting/pages/GroupsPage";
+import GroupDetailPage from "./features/setting/pages/GroupDetailPage";
+import CreateGroupPage from "./features/setting/pages/CreateGroupPage";
+import { getGroup } from "./features/setting/api/getGroup";
 
 const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <LandingPage />,
-    },
-    {
-        path: "/sign-up",
-        loader: () => {
-            const auth = getAuthCookie();
-            if (auth) {
-                throw redirect("/home/discover");
-            }
-            return true;
-        },
-        element: <SignUpPage />,
-    },
-    {
-        path: "/sign-in",
-        loader: () => {
-            const auth = getAuthCookie();
-            if (auth) {
-                throw redirect("/home/discover");
-            }
-            return true;
-        },
-        element: <SignInPage />,
-    },
-    {
-        path: "/forgot-password",
-        loader: () => {
-            const auth = getAuthCookie();
-            if (auth) {
-                throw redirect("/home/discover");
-            }
-            return true;
-        },
-        element: <ForgotPassword />,
-    },
-    {
-        path: "/reset-password/:token",
-        loader: () => {
-            const auth = getAuthCookie();
-            if (auth) {
-                throw redirect("/home/discover");
-            }
-            return true;
-        },
-        element: <UpdatePasswordPage />,
-    },
-    {
-        path: "/success-payment",
-        element: <SuccessPaymentPage />
-    },
-    {
-        path: "/home/chat",
-        loader: () => {
-            const auth = getAuthCookie();
-            if (!auth) {
-                throw redirect("/sign-in");
-            }
-            return true;
-        },
-        element: <ChatPage />,
-    },
-    {
-        path: "/home",
-        loader: () => {
-            const auth = getAuthCookie();
-            if (!auth) {
-                throw redirect("/sign-in");
-            }
-            return true;
-        },
-        element: <LayoutPage />,
-        children: [
-            {
-                path: "/home/discover",
-                element: <DiscoverPage />,
-            },
-            {
-                path: "/home/discover/group/:groupId",
-                element: <DetailGroupPage />,
-            },
+   {
+      path: "/",
+      element: <LandingPage />,
+   },
+   {
+      path: "/sign-up",
+      loader: () => {
+         const auth = getAuthCookie();
+         if (auth) {
+            throw redirect("/home/discover");
+         }
+         return true;
+      },
+      element: <SignUpPage />,
+   },
+   {
+      path: "/sign-in",
+      loader: () => {
+         const auth = getAuthCookie();
+         if (auth) {
+            throw redirect("/home/discover");
+         }
+         return true;
+      },
+      element: <SignInPage />,
+   },
+   {
+      path: "/forgot-password",
+      loader: () => {
+         const auth = getAuthCookie();
+         if (auth) {
+            throw redirect("/home/discover");
+         }
+         return true;
+      },
+      element: <ForgotPassword />,
+   },
+   {
+      path: "/reset-password/:token",
+      loader: () => {
+         const auth = getAuthCookie();
+         if (auth) {
+            throw redirect("/home/discover");
+         }
+         return true;
+      },
+      element: <UpdatePasswordPage />,
+   },
+   {
+      path: "/success-payment",
+      element: <SuccessPaymentPage />
+   },
+   {
+      path: "/home/chat",
+      loader: () => {
+         const auth = getAuthCookie();
+         if (!auth) {
+            throw redirect("/sign-in");
+         }
+         return true;
+      },
+      element: <ChatPage />,
+   },
+   {
+      path: "/home",
+      loader: () => {
+         const auth = getAuthCookie();
+         if (!auth) {
+            throw redirect("/sign-in");
+         }
+         return true;
+      },
+      element: <LayoutPage />,
+      children: [
+         {
+            path: "/home/discover",
+            element: <DiscoverPage />,
+         },
+         {
+            path: "/home/discover/group/:groupId",
+            element: <DetailGroupPage />,
+         },
 
-        ],
-    },
+      ],
+   },
+   {
+      path: "/home/setting",
+      loader: () => {
+         const auth = getAuthCookie();
+
+         if (!auth) {
+            throw redirect("/sign-in")
+         }
+
+         return auth
+      },
+      children: [
+         {
+            index: true,
+            element: <SettingPage />
+         },
+         {
+            path: "/home/setting/account",
+            element: <AccountPage />
+         },
+         {
+            path: "/home/setting/groups",
+            element: <GroupsPage />
+         },
+         {
+            path: "/home/setting/groups/:id",
+            element: <GroupDetailPage />
+         },
+         {
+            path: "/home/setting/create-group",
+            element: <CreateGroupPage />
+         },
+         {
+            path: "/home/setting/groups/edit/:id",
+            loader: async ({ params }) => {
+               const group = await getGroup(params?.id ?? "")
+
+               return group.data
+            },
+            element: <CreateGroupPage />
+         }
+      ]
+   },
 ]);
 
 export default router;
