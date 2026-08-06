@@ -26,7 +26,11 @@ export default function SignInPage() {
         try {
             const response = await mutateAsync(data);
             setAuthCookie(response.data);
-            navigate("/home/chat");
+            if (response.data?.role === "ADMIN") {
+                navigate("/admin");
+            } else {
+                navigate("/home/discover");
+            }
         } catch (error) {
             console.log(error);
         }

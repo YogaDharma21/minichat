@@ -15,4 +15,7 @@ node_modules
 /public/assets/uploads/attach_messages/*
 !/public/assets/uploads/attach_messages/.gitkeep
 
+/public/assets/uploads/approval/*
+!/public/assets/uploads/approval/.gitkeep
+
 /Bruno/environments/env.yml

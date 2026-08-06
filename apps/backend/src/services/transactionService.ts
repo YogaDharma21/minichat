@@ -7,6 +7,10 @@ export const findTransactionById = async (id: string) => {
     return await transactionRepositories.findTransactionById(id);
 };
 
+export const getAllHistoryPayouts = async () => {
+	return await transactionRepositories.getAllPayouts()
+}
+
 export const createTransaction = async (groupId: string, userId: string) => {
     const checkMember = await groupRepositories.getMemberById(userId, groupId);
 
@@ -179,3 +183,9 @@ export const createWithdraw = async (data: WithdrawValues, user_id: string) => {
 
     return await transactionRepositories.createWithdraw(data, user_id);
 };
+
+export const updateWithdraw = async (id: string, file: Express.Multer.File) => {
+	console.log(id);
+
+	return await transactionRepositories.updateWithdraw(id, "SUCCESS", file.filename)
+}

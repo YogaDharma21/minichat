@@ -19,6 +19,9 @@ import { getGroup } from "./features/setting/api/getGroup";
 import RevenuePage from "./features/revenue/pages/RevenuePage";
 import WithdrawPage from "./features/revenue/pages/WithdrawPage";
 import HistoryWithdrawPage from "./features/revenue/pages/HistoryWithdrawPage";
+import AdminHistoryWithdrawPage from "./features/admin/pages/AdminHistoryWithdrawPage";
+import ApprovalPage from "./features/admin/pages/ApprovalPage";
+import LayoutAdmin from "./shared/components/LayoutAdmin";
 
 const router = createBrowserRouter([
    {
@@ -30,6 +33,9 @@ const router = createBrowserRouter([
       loader: () => {
          const auth = getAuthCookie();
          if (auth) {
+            if (auth.role === "ADMIN") {
+               throw redirect("/admin");
+            }
             throw redirect("/home/discover");
          }
          return true;
@@ -41,6 +47,9 @@ const router = createBrowserRouter([
       loader: () => {
          const auth = getAuthCookie();
          if (auth) {
+            if (auth.role === "ADMIN") {
+               throw redirect("/admin");
+            }
             throw redirect("/home/discover");
          }
          return true;
@@ -52,6 +61,9 @@ const router = createBrowserRouter([
       loader: () => {
          const auth = getAuthCookie();
          if (auth) {
+            if (auth.role === "ADMIN") {
+               throw redirect("/admin");
+            }
             throw redirect("/home/discover");
          }
          return true;
@@ -63,6 +75,9 @@ const router = createBrowserRouter([
       loader: () => {
          const auth = getAuthCookie();
          if (auth) {
+            if (auth.role === "ADMIN") {
+               throw redirect("/admin");
+            }
             throw redirect("/home/discover");
          }
          return true;
@@ -175,6 +190,33 @@ const router = createBrowserRouter([
          }
       ]
    },
+   {
+      path: "/admin",
+      loader: async () => {
+         const auth = getAuthCookie();
+
+         if (!auth) {
+            throw redirect("/sign-in")
+         }
+
+         if (auth.role !== "ADMIN") {
+            throw redirect("/home/discover")
+         }
+
+         return true
+      },
+      element: <LayoutAdmin />,
+      children: [
+         {
+            index: true,
+            element: <AdminHistoryWithdrawPage />
+         },
+         {
+            path: "/admin/approve/:id",
+            element: <ApprovalPage />
+         }
+      ]
+   }
 ]);
 
 export default router;

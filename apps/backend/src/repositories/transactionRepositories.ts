@@ -3,6 +3,14 @@ import { Prisma, TransactionType } from "../generated/prisma/client";
 import prisma from "../utils/prisma";
 import { WithdrawValues } from "../utils/schema/transaction";
 
+export const getAllPayouts = async () => {
+	return await prisma.payout.findMany({
+		orderBy: {
+			created_at: "desc",
+		},
+	});
+};
+
 export const findTransactionById = async (id: string) => {
     return await prisma.transaction.findFirstOrThrow({
         where: {
@@ -90,4 +98,20 @@ export const createWithdraw = async (data: WithdrawValues, user_id: string) => {
             status: "PENDING",
         },
     });
+};
+
+export const updateWithdraw = async (
+	id: string,
+	status: TransactionType,
+	filename: string
+) => {
+	return await prisma.payout.update({
+		where: {
+			id: id,
+		},
+		data: {
+			status: status,
+			proof: filename,
+		},
+	});
 };

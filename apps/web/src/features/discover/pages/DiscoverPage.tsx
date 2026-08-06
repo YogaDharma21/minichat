@@ -230,7 +230,7 @@ export default function DiscoverPage() {
                                 />
                             </button>
                             <button
-                                disabled=""
+                                disabled
                                 type="button"
                                 id="Step-Before-Nonactive"
                                 className="group-[&.nonactive]:block group-[&.active]:hidden p-[10px] rounded-xl border border-heyhao-border bg-white shrink-0"
@@ -284,7 +284,7 @@ export default function DiscoverPage() {
                                 />
                             </button>
                             <button
-                                disabled=""
+                                disabled
                                 type="button"
                                 id="Step-After-Nonactive"
                                 className="group-[&.nonactive]:block group-[&.active]:hidden p-[10px] rounded-xl border border-heyhao-border bg-white shrink-0"
