@@ -63,7 +63,7 @@ export const getEmailReset = async (email: string) => {
     const data = await userRepositories.createPasswordReset(email);
 
     await transporter.sendMail({
-        from: "Chat App",
+        from: "MiniChat",
         to: email,
         subject: "Reset Password",
         text: `Berikut link untuk reset password ${process.env.RESET_PASSWORD_LINK}${data.token}`,
