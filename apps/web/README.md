@@ -1,6 +1,6 @@
-# React + TypeScript + Vite
+# MiniChat Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend web application for MiniChat built with React, TypeScript, and Vite.
 
 Currently, two official plugins are available:
 

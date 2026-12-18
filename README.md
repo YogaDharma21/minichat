@@ -1,6 +1,6 @@
-# Starter Kit
+# MiniChat
 
-A **polyglot monorepo** template for managing multiple independent projects in various languages and frameworks.
+A **polyglot monorepo** for **MiniChat**, managing independent projects in various languages and frameworks.
 
 ## Philosophy
 

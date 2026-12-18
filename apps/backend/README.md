@@ -1,4 +1,4 @@
-# Typepress
+# MiniChat Backend
 
 Version 1.0
 
@@ -13,7 +13,7 @@ Set your `PORT`
 Clone the project
 
 ```bash
-git clone https://github.com/YogaDharma21/chat.git
+git clone https://github.com/YogaDharma21/minichat.git
 ```
 
 Install dependencies
